@@ -241,7 +241,12 @@
 
 
 		"EddieExe": {
-			"name": "EddieExe"
+			"name": "Eddie.EXE",
+            "description": {
+                "None": "Add 1 of {{Amount}} <c=cardtrait>temp</c> <c=e6e164>Eddie</c> cards to your hand.",
+                "A": "Add 1 of {{Amount}} <c=cardtrait>temp</c>, upgraded <c=e6e164>Eddie</c> cards to your hand.",
+                "B": "Add 1 of {{Amount}} <c=cardtrait>temp</c> <c=e6e164>Eddie</c> cards to your hand."
+            }
 		},
 		"Lightweight": {
 			"name": "Lightweight"
