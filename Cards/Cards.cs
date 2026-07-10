@@ -1137,26 +1137,27 @@ public class EddieExe : Card
 {
 	public static void Register(Deck deck, IModHelper helper, IPluginPackage<IModManifest> package) {
 		IRegisterableCard.Register(MethodBase.GetCurrentMethod()!.DeclaringType!, Deck.colorless,
-			Rarity.common,
+			Rarity.uncommon,
 			helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile($"Sprites/card_art/exe.png")).Sprite
 		);
 	}
 
     public override CardData GetData(State state) => new() {
-		cost = upgrade == Upgrade.A ? 0 : 1,
+		cost = 0,
 		exhaust = true,
-		description = ColorlessLoc.GetDesc(state, upgrade == Upgrade.B ? 3 : 2, ModEntry.Instance.EddieDeck)
+		description = ModEntry.Instance.Localizations.Localize(["card", GetType().Name, "description", upgrade.ToString()], new {Amount = GetOfferingAmount()})
 	};
+
+	private int GetOfferingAmount() => upgrade == Upgrade.B ? 4 : 2;
 
     public override List<CardAction> GetActions(State s, Combat c) => [
 		new ACardOffering {
-			amount = upgrade == Upgrade.B ? 3 : 2,
+			amount = GetOfferingAmount(),
 			limitDeck = ModEntry.Instance.EddieDeck,
 			makeAllCardsTemporary = true,
-			overrideUpgradeChances = false,
+			overrideUpgradeChances = upgrade == Upgrade.A,
 			canSkip = false,
 			inCombat = true,
-			discount = -1,
 			dialogueSelector = ".summonEddie"
 		}
 	];
