@@ -122,7 +122,7 @@ public class XIncreaseManager {
             .Find(SequenceBlockMatcherFindOccurence.First, SequenceMatcherRelativeBounds.WholeSequence, ILMatches.Stfld("iconWidth"))
             .Element().operand;
         
-        var ret = new SequenceBlockMatcher<CodeInstruction>(instructions)
+        return new SequenceBlockMatcher<CodeInstruction>(instructions)
 			.Find(SequenceBlockMatcherFindOccurence.Last, SequenceMatcherRelativeBounds.WholeSequence, [
 				ILMatches.Ldloc(0).CreateLdlocInstruction(out var ldLoc).CreateLdlocaInstruction(out var ldLoca),
                 ILMatches.Ldfld("action"),
