@@ -147,8 +147,6 @@ public class XIncreaseManager {
                 new CodeInstruction(OpCodes.Stfld, wField)
             ])
             .AllElements();
-        foreach (CodeInstruction ci in ret) ModEntry.Instance.Logger.LogInformation(ci.ToString());
-        return ret;
     }
     // private static IEnumerable<CodeInstruction> RenderActionPatch(IEnumerable<CodeInstruction> iseq, ILGenerator il, MethodBase originalMethod) {
     //     List<CodeInstruction> spriteColorInstructions = [];
